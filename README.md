@@ -1,199 +1,97 @@
-# Lab Analyzer Connector
+# AnalyzerLink
 
-**Any analyzer. Any healthcare system.**
+**Laboratory connectivity. Simplified.**
 
-Lab Analyzer Connector is a middleware application designed to connect laboratory analyzers, medical devices, and healthcare information systems through a reliable, secure, and configurable integration layer.
+AnalyzerLink is a Windows desktop middleware application that connects laboratory analyzers with laboratory information systems (LIS), LIMS, and compatible healthcare systems. It provides a central workspace for analyzer connections, work orders, test results, and automated data exchange.
 
-It helps laboratories, hospitals, diagnostic centers, LIS/LIMS vendors, and healthcare IT teams exchange analyzer orders and results with systems such as LIS, LIMS, HIS, HIMS, EHR, EMR, RIS, and other clinical platforms.
+[Website](https://analyzerlink.pages.dev/) · [Download](https://analyzerlink.pages.dev/download) · [Analyzer catalog](https://analyzerlink.pages.dev/analyzers) · [Plans](https://analyzerlink.pages.dev/plans) · [Setup guide](https://analyzerlink.pages.dev/docs)
 
----
+## Key features
 
-## Overview
+- **Analyzer connectivity** — Manage multiple analyzer models and connections from one workstation.
+- **Work orders and results** — Exchange test orders and results, with barcode-based workflows and support for bidirectional and unidirectional instruments.
+- **LIS integration** — Configure API-based result delivery and work-order exchange with flexible field mapping.
+- **Live monitoring** — View connection status, analyzer activity, pending orders, results received today, and LIS upload issues.
+- **Delivery tracking** — Monitor delivery status, inspect integration logs, and retry failed uploads when appropriate.
+- **Access and licensing** — Manage local user accounts, permissions, audit history, and workstation-based license activation.
 
-Modern laboratories often use different analyzer brands, communication protocols, and healthcare software systems. Lab Analyzer Connector solves this challenge by acting as a bridge between lab instruments and healthcare applications.
+## Communication
 
-The system supports analyzer communication, result processing, order handling, barcode workflows, and automated data exchange, reducing manual entry and improving laboratory workflow efficiency.
+| Method | Purpose |
+| --- | --- |
+| TCP/IP | Network communication using the analyzer's supported client or server mode |
+| Serial / COM | Direct serial communication with compatible instruments |
+| File-based | Exchange data using supported analyzer file formats |
+| ASTM, HL7 and custom protocols | Process instrument messages according to the registered model |
 
----
+Supported connections, protocols, and communication directions depend on the analyzer model. Browse the [analyzer catalog](https://analyzerlink.pages.dev/analyzers) to check compatibility.
 
-## Key Features
+## LIS integration
 
-* Laboratory analyzer integration
-* LIS/LIMS connectivity
-* HIS/HIMS, EHR/EMR integration support
-* Bidirectional and unidirectional communication
-* Order download and result upload workflow
-* Barcode-based sample processing
-* TCP/IP communication support
-* Serial/COM port communication support
-* File-based integration support
-* ASTM, HL7, and custom protocol handling
-* Auto reconnect and recovery
-* Result monitoring and logging
-* Multi-analyzer support
-* Windows desktop middleware
-* External API support
-* Local database support
-* 14 days Free Trial
-* License-based activation
+AnalyzerLink supports two API integration modes.
 
----
+| Mode | How it works |
+| --- | --- |
+| **LIS API** | AnalyzerLink calls the LIS's configured endpoints to retrieve work orders and send results. |
+| **AnalyzerLink API** | The LIS calls AnalyzerLink's API to submit work orders and retrieve results. |
 
-## Supported Use Cases
+Select the mode that matches your LIS integration. Only one API mode is active at a time.
 
-Lab Analyzer Connector can be used for:
-
-* Connecting hematology analyzers to LIS
-* Connecting biochemistry analyzers to LIS/LIMS
-* Connecting immunology analyzers
-* Connecting clinical laboratory devices
-* Sending test orders from LIS to analyzer
-* Receiving test results from analyzer
-* Automating result entry
-* Reducing manual typing errors
-* Integrating multiple analyzers from one middleware
-* Supporting laboratories with mixed analyzer brands
-
----
-
-## Who Is This For?
-
-This product is suitable for:
-
-* Hospitals
-* Diagnostic laboratories
-* Pathology labs
-* LIS/LIMS vendors
-* Healthcare software companies
-* Medical device integration teams
-* Laboratory automation providers
-* Clinics using lab analyzers
-* IT teams managing laboratory systems
-
----
-
-## Communication Methods
-
-Lab Analyzer Connector is designed to support multiple communication methods:
-
-| Method          | Description                                   |
-| --------------- | --------------------------------------------- |
-| TCP/IP          | Network-based analyzer communication          |
-| Serial/COM      | RS232/COM port analyzer communication         |
-| File-Based      | Import/export through shared files or folders |
-| API             | External system connectivity                  |
-| Custom Protocol | Vendor-specific analyzer formats              |
-
----
-
-## Integration Standards
-
-The connector can work with common laboratory and healthcare integration formats including:
-
-* ASTM
-* HL7
-* Custom analyzer protocols
-* Vendor-specific data formats
-* LIS/LIMS result formats
-
----
-
-## Typical Workflow
+### Typical workflow
 
 ```text
-LIS / LIMS / HIS
-        ↓
-Test Order
-        ↓
-Lab Analyzer Connector
-        ↓
-Analyzer / Medical Device
-        ↓
-Test Result
-        ↓
-Lab Analyzer Connector
-        ↓
-LIS / LIMS / HIS
+LIS / LIMS
+    |       ^
+ Work     Results
+ orders     |
+    v       |
+ AnalyzerLink
+    |       ^
+    v       |
+ Laboratory analyzer
 ```
 
----
+For supported unidirectional analyzers, AnalyzerLink receives results according to the device's communication capabilities.
 
-## Product Benefits
+## Who is it for?
 
-* Reduces manual result entry
-* Improves result accuracy
-* Saves laboratory staff time
-* Supports faster reporting
-* Helps standardize analyzer communication
-* Reduces integration complexity
-* Supports multiple analyzer brands
-* Makes laboratory automation easier
-* Provides a central middleware layer for lab systems
+- Hospitals, diagnostic centers, pathology laboratories, and clinics
+- LIS/LIMS vendors and healthcare software providers
+- Laboratory IT, medical device integration, and automation teams
 
----
+## Getting started
 
-## Installation
+1. [Check your analyzer model](https://analyzerlink.pages.dev/analyzers).
+2. Download the signed Windows installer from the [AnalyzerLink download page](https://analyzerlink.pages.dev/download) or this repository's **Releases** section.
+3. Install AnalyzerLink on the analyzer workstation and complete license activation.
+4. Configure the workstation profile, database, and local administrator account.
+5. Add your analyzer connections and configure the appropriate LIS integration mode.
 
-Download the latest Windows installer from the Releases section:
+The installer filename follows the format `AnalyzerLink-Setup-1.0.0.exe`.
 
-```text
-GitHub Repository → Releases → Latest Version → Download Installer
-```
+### Deployment requirements
 
-Installer filename example:
+- Compatible Windows workstation or Windows Server with administrator access
+- Network, serial, or file-based connection to the supported analyzer
+- PostgreSQL database for production use
+- Access to a compatible LIS endpoint or configured AnalyzerLink API
+- Valid workstation license or Free Tier activation
 
-```text
-LabAnalyzerConnectorSetup-v1.0.0.exe
-```
+For setup instructions, visit the [setup guide](https://analyzerlink.pages.dev/docs).
 
----
+## Plans and licensing
 
-## Deployment Requirements
+AnalyzerLink offers a **14-day Free Tier** and paid plans based on analyzer entitlements and connection capacity. Choose the plan that fits your laboratory's deployment.
 
-Basic requirements:
-
-* Windows PC or Windows Server
-* Network or serial connection to analyzer
-* Access to LIS/LIMS or healthcare system
-* Local database configuration
-* Valid license or trial activation
-
----
-
-## Pricing / License
-
-Lab Analyzer Connector is available with different plan options depending on the number of analyzers, support level, and deployment requirements.
-
-For pricing and product details, visit:
-
-```text
-https://www.labanalyzerconnector.workers.dev/
-```
-
----
-
-## Website
-
-Product Website:
-
-```text
-https://www.labanalyzerconnector.workers.dev/
-```
-
-LinkedIn Page:
-
-```text
-https://www.linkedin.com/company/lab-analyzer-connector/
-```
-
----
+[View plans and pricing](https://analyzerlink.pages.dev/plans) · [Contact and licensing](https://analyzerlink.pages.dev/request)
 
 ## Support
 
-For integration support, product inquiry, analyzer compatibility, or custom deployment, please contact the Lab Analyzer Connector team through the official website or LinkedIn page.
+For analyzer compatibility, licensing, setup, and technical assistance, contact AnalyzerLink.
 
----
+- Email [analyzerlink.support@gmail.com](mailto:analyzerlink.support@gmail.com)
+- WhatsApp [+977 9716827389](https://wa.me/9779716827389)
 
-## Disclaimer
+## Compatibility
 
-Analyzer compatibility may vary depending on device model, communication protocol, firmware version, LIS/LIMS structure, and vendor-specific message formats. Custom integration or configuration may be required for some devices.
+Integration capabilities vary by instrument model, firmware, communication protocol, and the connected healthcare system. Additional configuration or vendor-specific integration may be required.
